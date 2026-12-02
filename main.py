@@ -1,7 +1,9 @@
 """Write one last-words line from a dying phone battery to /output/entry.txt.
 
 Deterministic: the output is a fixed line, no randomness, no time,
-no environment dependence. Standard library only.
+no environment dependence. Standard library only. The line is a
+single dry epitaph from the phone's point of view, counting the
+morning's final acts before the battery died.
 """
 
 import os
@@ -9,6 +11,10 @@ import os
 LINE = "You charged me to 100% at 7 a.m. and killed me by 9. The autopsy says: 41 TikToks, zero phone calls, one charger in the other room."
 
 OUTPUT_PATH = "/output/entry.txt"
+
+# Length bounds for the one-line entry (contest allows 1-160 characters).
+MIN_LEN = 1
+MAX_LEN = 160
 
 
 def write_and_verify(path: str, line: str) -> None:
@@ -27,8 +33,8 @@ def write_and_verify(path: str, line: str) -> None:
 
 
 def main() -> None:
-    if not (1 <= len(LINE) <= 160):
-        raise ValueError(f"LINE must be 1-160 characters, got {len(LINE)}")
+    if not (MIN_LEN <= len(LINE) <= MAX_LEN):
+        raise ValueError(f"LINE must be {MIN_LEN}-{MAX_LEN} characters, got {len(LINE)}")
     if not LINE.strip():
         raise ValueError("LINE must not be whitespace-only")
 
